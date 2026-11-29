@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title">
+<title id="title">BloodPixel — One Drop. One Hope. One Life.</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ef476f"/><stop offset="1" stop-color="#9f1239"/></linearGradient></defs>
+<rect x="4" y="4" width="108" height="108" rx="30" fill="url(#g)"/>
+<path d="M58 20 C48 37 29 55 29 72a29 29 0 0 0 58 0c0-17-19-35-29-52Z" fill="#fff"/>
+<path d="M58 45v42M37 66h42" stroke="#c51f4b" stroke-width="9" stroke-linecap="round"/>
+<text x="132" y="62" font-family="Arial,sans-serif" font-size="46" font-weight="800" fill="#202b3c">Blood<tspan fill="#c51f4b">Pixel</tspan></text>
+<text x="135" y="91" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#697789">ONE DROP. ONE HOPE. ONE LIFE.</text>
+</svg>

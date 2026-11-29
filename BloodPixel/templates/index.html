@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BloodPixel | One Drop. One Hope. One Life.</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="signature-page">
+
+<header class="site-header">
+    <div class="container nav">
+
+        <a class="brand" href="#">
+            <img class="brand-logo"
+                 src="{{ url_for('static', filename='images/bloodpixel-logo.svg') }}"
+                 alt="BloodPixel">
+        </a>
+
+        <nav>
+            <a href="#find">Find blood</a>
+            <a href="#how">Our process</a>
+            <a href="#register">Become a donor</a>
+        </nav>
+
+        <a class="button button-small" href="#request">
+            Emergency request <span>↗</span>
+        </a>
+
+    </div>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero signature-hero">
+
+    <div class="hero-orbit orbit-one"></div>
+    <div class="hero-orbit orbit-two"></div>
+
+    <div class="container hero-grid">
+
+        <div class="hero-copy">
+
+            <span class="eyebrow">
+                <i></i>
+                A COMMUNITY BUILT ON HOPE
+            </span>
+
+            <h1>
+                A drop of you.<br>
+                A lifetime for<br>
+                <em>someone.</em>
+            </h1>
+
+            <p>
+                Somewhere, someone is waiting for a chance.
+                Your willingness to donate could become the
+                reason their story continues.
+            </p>
+
+            <div class="hero-actions">
+
+                <a class="button" href="#find">
+                    Find a donor <b>↗</b>
+                </a>
+
+                <a class="button button-outline" href="#register">
+                    Become a lifeline
+                </a>
+
+            </div>
+
+            <p class="subnote">
+                One community. One connection. A possibility of hope.
+            </p>
+
+        </div>
+
+        <div class="hero-art signature-art">
+
+            <div class="art-orbit art-orbit-one"></div>
+            <div class="art-orbit art-orbit-two"></div>
+
+            <div class="heart signature-drop">
+                <span>♥</span>
+            </div>
+
+            <div class="bubble bubble-one">
+                🩸
+                <span>
+                    <b>One donation</b>
+                    <small>A powerful act of kindness</small>
+                </span>
+            </div>
+
+            <div class="bubble bubble-two">
+                ✦
+                <span>
+                    <b>One connection</b>
+                    <small>A community of lifelines</small>
+                </span>
+            </div>
+
+            <span class="art-caption">01 — THE POWER OF GIVING</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMMUNITY INTRO -->
+
+<section class="container quick-stats signature-stats">
+
+    <article>
+        <span>01</span>
+        <div>
+            <b>People helping people</b>
+            <small>Humanity begins with giving.</small>
+        </div>
+    </article>
+
+    <article>
+        <span>02</span>
+        <div>
+            <b>Connections that matter</b>
+            <small>Find donors by group and city.</small>
+        </div>
+    </article>
+
+    <article>
+        <span>03</span>
+        <div>
+            <b>Safety comes first</b>
+            <small>Hospital-led medical verification.</small>
+        </div>
+    </article>
+
+</section>
+
+
+<!-- DONOR SEARCH -->
+
+<section class="section signature-search" id="find">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span class="eyebrow">02 — FIND YOUR CONNECTION</span>
+
+            <h2>
+                The right connection<br>
+                <em>can change everything.</em>
+            </h2>
+
+            <p>
+                Search available verified donor listings
+                using blood group and location.
+            </p>
+
+        </div>
+
+        <div class="search-panel signature-panel">
+
+            <div class="field">
+                <label for="bloodSearch">SELECT BLOOD GROUP</label>
+
+                <select id="bloodSearch">
+                    <option value="">All groups</option>
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="citySearch">YOUR LOCATION</label>
+
+                <input id="citySearch"
+                       placeholder="Enter city or area">
+            </div>
+
+            <button class="button" id="searchButton">
+                Find donors ↗
+            </button>
+
+        </div>
+
+        <div class="results-heading">
+            <h3>Available connections</h3>
+            <span id="resultCount">Search to view results</span>
+        </div>
+        <div id="contactFormContainer" style="display:none;" class="form-card">
+
+    <h3>Contact Donor</h3>
+
+    <p id="selectedDonorName"></p>
+
+    <form id="contactRequestForm">
+
+        <input type="hidden" id="contactDonorId">
+
+        <div class="field">
+            <label>Your Name</label>
+            <input type="text" id="requesterName" required>
+        </div>
+
+        <div class="field">
+            <label>Your Phone Number</label>
+            <input type="tel" id="requesterPhone" required>
+        </div>
+
+        <div class="field">
+            <label>Message</label>
+            <textarea id="contactMessage"
+                      placeholder="Explain your blood requirement"></textarea>
+        </div>
+
+        <button type="submit" class="button">
+            Send Contact Request ↗
+        </button>
+
+        <p id="contactMessageStatus" role="status"></p>
+
+    </form>
+</div>
+        <div id="donorResults" class="donor-grid">
+
+            <div class="empty-state">
+                Your next connection starts here.
+                Choose a blood group or city to begin.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EMERGENCY REQUEST -->
+
+<section class="section soft-section signature-emergency" id="request">
+
+    <div class="container two-column">
+
+        <div class="section-intro">
+
+            <span class="eyebrow">03 — WHEN EVERY MOMENT MATTERS</span>
+
+            <h2>
+                Turn urgency<br>
+                into <em>action.</em>
+            </h2>
+
+            <p>
+                Submit an emergency blood request through
+                BloodPixel so the coordination team can review it.
+            </p>
+
+            <div class="safety-note">
+                ✚
+                <span>
+                    <b>Medical safety is never optional.</b>
+                    <small>
+                        For urgent needs, contact a hospital or
+                        licensed blood bank immediately. They must
+                        verify donor eligibility, availability and compatibility.
+                    </small>
+                </span>
+            </div>
+
+        </div>
+
+        <form class="form-card signature-form" id="requestForm">
+
+            <span class="form-index">REQUEST / 001</span>
+
+            <h3>Emergency blood request</h3>
+
+            <div class="field">
+                <label for="patientName">PATIENT / CONTACT NAME</label>
+                <input id="patientName" required maxlength="100"
+                       placeholder="Enter full name">
+            </div>
+
+            <div class="form-row">
+
+                <div class="field">
+                    <label for="requestBlood">BLOOD GROUP</label>
+
+                    <select id="requestBlood" required>
+                        <option value="">Select</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="units">UNITS REQUIRED</label>
+                    <input id="units" type="number"
+                           min="1" max="20" value="1" required>
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label for="hospitalName">HOSPITAL / BLOOD BANK</label>
+                <input id="hospitalName" required maxlength="150"
+                       placeholder="Enter hospital name">
+            </div>
+
+            <div class="form-row">
+
+                <div class="field">
+                    <label for="requestCity">CITY</label>
+                    <input id="requestCity" required maxlength="100"
+                           placeholder="Your city">
+                </div>
+
+                <div class="field">
+                    <label for="urgency">WHEN NEEDED?</label>
+
+                    <select id="urgency">
+                        <option>Urgent</option>
+                        <option>Within 24 hours</option>
+                        <option>Planned</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="button full-button" type="submit">
+                Submit emergency request ↗
+            </button>
+
+            <p class="form-message" id="requestMessage" role="status"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- DONOR REGISTRATION -->
+
+<section class="section signature-register" id="register">
+
+    <div class="container two-column donor-section">
+
+        <div class="section-intro">
+
+            <span class="eyebrow">04 — BECOME SOMEONE'S HOPE</span>
+
+            <h2>
+                Your kindness<br>
+                could become<br>
+                <em>their tomorrow.</em>
+            </h2>
+
+            <p>
+                Join the BloodPixel donor community.
+                Register your details and make it easier
+                for people to discover potential donors.
+            </p>
+
+            <ul class="check-list">
+                <li>✔ Choose your blood group</li>
+                <li>✔ Add your city and locality</li>
+                <li>✔ Submit your consent</li>
+                <li>✔ Wait for administrator verification</li>
+            </ul>
+
+        </div>
+
+        <form class="form-card signature-form" id="donorForm">
+
+            <span class="form-index">DONOR / 002</span>
+
+            <h3>Become a donor</h3>
+
+            <div class="field">
+                <label for="donorName">FULL NAME</label>
+                <input id="donorName" required maxlength="100"
+                       placeholder="Your full name">
+            </div>
+
+            <div class="form-row">
+
+                <div class="field">
+                    <label for="donorBlood">BLOOD GROUP</label>
+
+                    <select id="donorBlood" required>
+                        <option value="">Select</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="donorCity">CITY</label>
+                    <input id="donorCity" required maxlength="100"
+                           placeholder="Your city">
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label for="donorArea">LOCALITY (OPTIONAL)</label>
+                <input id="donorArea" maxlength="100"
+                       placeholder="Your area">
+            </div>
+
+            <div class="field">
+                <label for="donorPhone">PHONE NUMBER</label>
+                <input id="donorPhone" required maxlength="20"
+                       inputmode="tel" placeholder="Contact number">
+            </div>
+
+            <label class="consent">
+                <input id="donorConsent" type="checkbox" required>
+                <span>
+                    I agree to register my details and understand
+                    they will be handled according to the platform's
+                    privacy policy.
+                </span>
+            </label>
+
+            <button class="button full-button" type="submit">
+                Join the community ↗
+            </button>
+
+            <p class="form-message" id="donorMessage" role="status"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="section how-section signature-how" id="how">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span class="eyebrow">05 — THE JOURNEY</span>
+
+            <h2>
+                Three steps.<br>
+                <em>One meaningful connection.</em>
+            </h2>
+
+            <p>
+                A simple process designed to bring people
+                closer to the help they are seeking.
+            </p>
+
+        </div>
+
+        <div class="steps">
+
+            <article>
+                <b>01</b>
+                <h3>Discover</h3>
+                <p>
+                    Register as a donor or search for available
+                    verified donor listings.
+                </p>
+            </article>
+
+            <article>
+                <b>02</b>
+                <h3>Connect</h3>
+                <p>
+                    Coordinate responsibly with appropriate
+                    consent and administrator review.
+                </p>
+            </article>
+
+            <article>
+                <b>03</b>
+                <h3>Verify</h3>
+                <p>
+                    Let a licensed hospital or blood bank
+                    confirm medical suitability and availability.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="signature-footer">
+
+    <div class="container footer-content">
+
+        <a class="brand footer-brand" href="#">
+            <img class="brand-logo footer-logo"
+                 src="{{ url_for('static', filename='images/bloodpixel-logo.svg') }}"
+                 alt="BloodPixel">
+        </a>
+
+        <p>One Drop. One Hope. One Life.</p>
+
+        <small>
+            © 2026 BloodPixel. Student project prototype.
+            Not a substitute for medical care.
+        </small>
+
+    </div>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
+```
