@@ -8,12 +8,24 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", "bloodpixel-dev-secret")
 app.config["JSON_SORT_KEYS"] = False
 
 def get_db():
-    return mysql.connector.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        user=os.getenv("DB_USER", "root"),
-        password=os.getenv("DB_PASSWORD", ""),
-        database=os.getenv("DB_NAME", "bloodpixel_db")
-    )
+    db_config = {
+        "host": os.getenv("DB_HOST", "localhost"),
+        "port": int(os.getenv("DB_PORT", "3306")),
+        "user": os.getenv("DB_USER", "root"),
+        "password": os.getenv("DB_PASSWORD", ""),
+        "database": os.getenv("DB_NAME", "bloodpixel_db")
+    }
+
+    ca_path = os.getenv("DB_SSL_CA")
+
+    if ca_path:
+        db_config.update({
+            "ssl_ca": ca_path,
+            "ssl_verify_cert": True,
+            "ssl_verify_identity": True
+        })
+
+    return mysql.connector.connect(**db_config)
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":
