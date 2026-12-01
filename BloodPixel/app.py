@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+
+load_dotenv()
 import os
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
 import mysql.connector
@@ -47,14 +50,24 @@ def admin_dashboard():
         return redirect(url_for("admin_login"))
 
     conn = None
+
     try:
         conn = get_db()
         cursor = conn.cursor(dictionary=True)
 
         # Pending donors
         cursor.execute("""
-            SELECT donor_id, full_name, blood_group, city, area, availability
-FROM donors
+            SELECT
+                donor_id,
+                full_name AS name,
+                full_name,
+                blood_group,
+                city,
+                area,
+                CONCAT_WS(', ', NULLIF(area,''), NULLIF(city,'')) AS location,
+                availability,
+                is_verified
+            FROM donors
             WHERE is_verified = 0
             ORDER BY donor_id DESC
         """)
@@ -62,64 +75,82 @@ FROM donors
 
         # All donors
         cursor.execute("""
-    SELECT donor_id, full_name, blood_group, city, area,
-           phone, availability, is_verified
-    FROM donors
-    ORDER BY donor_id DESC
-""")
+            SELECT
+                donor_id,
+                full_name AS name,
+                full_name,
+                blood_group,
+                city,
+                area,
+                CONCAT_WS(', ', NULLIF(area,''), NULLIF(city,'')) AS location,
+                phone,
+                availability,
+                is_verified
+            FROM donors
+            ORDER BY donor_id DESC
+        """)
         all_donors = cursor.fetchall()
 
         # Verified donors
         cursor.execute("""
-            SELECT donor_id, full_name, blood_group, city, area,
-                   availability
+            SELECT
+                donor_id,
+                full_name AS name,
+                full_name,
+                blood_group,
+                city,
+                area,
+                CONCAT_WS(', ', NULLIF(area,''), NULLIF(city,'')) AS location,
+                availability
             FROM donors
             WHERE is_verified = 1
             ORDER BY donor_id DESC
         """)
         verified_list = cursor.fetchall()
 
-                # Emergency request details
+        # Emergency requests
         cursor.execute("""
-            SELECT request_id, patient_name, blood_group,
-                   city, hospital_name, units, urgency, status
+            SELECT
+                request_id,
+                patient_name AS name,
+                patient_name,
+                blood_group,
+                city,
+                hospital_name,
+                CONCAT_WS(', ', NULLIF(hospital_name,''), NULLIF(city,'')) AS location,
+                units,
+                urgency,
+                status
             FROM blood_requests
             ORDER BY request_id DESC
         """)
         requests_list = cursor.fetchall()
 
-        # Total donors
+        # Dashboard statistics
         cursor.execute("SELECT COUNT(*) AS total FROM donors")
         total_donors = cursor.fetchone()["total"]
 
-        # Verified donors count
         cursor.execute("""
-            SELECT COUNT(*) AS total FROM donors
-            WHERE is_verified = 1
+            SELECT COUNT(*) AS total
+            FROM donors WHERE is_verified = 1
         """)
         verified_donors = cursor.fetchone()["total"]
 
-        # Pending donors count
         cursor.execute("""
-            SELECT COUNT(*) AS total FROM donors
-            WHERE is_verified = 0
+            SELECT COUNT(*) AS total
+            FROM donors WHERE is_verified = 0
         """)
-        pending_donors = cursor.fetchone()["total"]
+        pending_donors_count = cursor.fetchone()["total"]
 
-        # Emergency requests count
-        cursor.execute("""
-            SELECT COUNT(*) AS total FROM blood_requests
-        """)
+        cursor.execute("SELECT COUNT(*) AS total FROM blood_requests")
         total_requests = cursor.fetchone()["total"]
 
-                # Total contact requests
         cursor.execute("""
             SELECT COUNT(*) AS total
             FROM donor_contact_requests
         """)
         total_contact_requests = cursor.fetchone()["total"]
 
-        # Pending contact requests
         cursor.execute("""
             SELECT COUNT(*) AS total
             FROM donor_contact_requests
@@ -127,7 +158,6 @@ FROM donors
         """)
         pending_contact_requests = cursor.fetchone()["total"]
 
-        # Completed contact requests
         cursor.execute("""
             SELECT COUNT(*) AS total
             FROM donor_contact_requests
@@ -145,7 +175,7 @@ FROM donors
             requests_list=requests_list,
             total_donors=total_donors,
             verified_donors=verified_donors,
-            pending_donors=pending_donors,
+            pending_donors=pending_donors_count,
             total_requests=total_requests,
             total_contact_requests=total_contact_requests,
             pending_contact_requests=pending_contact_requests,

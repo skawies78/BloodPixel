@@ -1,536 +1,948 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BloodPixel Admin Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BloodPixel | Admin Dashboard</title>
 
-    <style>
-        /* Emergency Request Management Controls */
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
-#details-section {
-    overflow-x: auto;
-    border-radius: 16px;
+<style>
+:root{
+--wine:#4b0820;
+--wine2:#650d2c;
+--red:#d91f49;
+--ink:#182238;
+--muted:#68758a;
+--bg:#f5f6fb;
+--line:#e8eaf1;
+--green:#138653;
+--amber:#b76a08;
+--blue:#285dbb
 }
 
-#details-section table {
-    margin-top: 20px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: white;
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:"DM Sans",sans-serif
 }
 
-#details-section th {
-    background: #991b1b;
-    color: white;
-    padding: 15px;
-    white-space: nowrap;
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+.layout{
+min-height:100vh;
+display:grid;
+grid-template-columns:260px 1fr
 }
 
-#details-section td {
-    padding: 13px;
-    color: #374151;
-    vertical-align: middle;
+.sidebar{
+background:linear-gradient(160deg,#4b0820,#300516);
+color:#fff;
+padding:25px 17px;
+display:flex;
+flex-direction:column;
+min-height:100vh;
+position:sticky;
+top:0;
+height:100vh
 }
 
-#details-section tr:hover {
-    background: #fff1f2;
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+padding:0 9px 28px
 }
 
-#details-section select {
-    padding: 9px 12px;
-    border: 1px solid #fecaca;
-    border-radius: 8px;
-    background: #fff7f7;
-    color: #991b1b;
-    font-weight: 600;
-    cursor: pointer;
+.brand-drop{
+width:43px;
+height:52px;
+border-radius:55% 55% 60% 60%;
+background:linear-gradient(145deg,#ff6682,#d51b48);
+display:grid;
+place-items:center;
+font-size:18px;
+font-weight:800
 }
 
-#details-section button {
-    padding: 9px 16px;
-    margin-left: 6px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #ef4444, #991b1b);
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
+.brand-title{
+font:800 20px Manrope;
+letter-spacing:-.6px
 }
 
-#details-section button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px #ef444455;
-}
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
-            margin: 0;
-            padding: 30px;
-        }
-
-        h1 {
-            color: #c62828;
-        }
-
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            margin-top: 20px;
-            box-shadow: 0 3px 12px #0001;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-            text-align: left;
-        }
-
-        th {
-            background: #c62828;
-            color: white;
-        }
-    .logout-btn {
-    display: inline-block;
-    padding: 12px 25px;
-    background: linear-gradient(135deg, #ff4b5c, #c62828);
-    color: white;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: bold;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(198, 40, 40, 0.3);
-    transition: all 0.3s ease;
+.brand-sub{
+font-size:10px;
+color:#f2cbd5;
+margin-top:2px
 }
 
-.logout-btn:hover {
-    background: linear-gradient(135deg, #c62828, #8e0000);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(198, 40, 40, 0.5);
-}
-.stats-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    margin: 25px 0;
+.nav-caption{
+font-size:10px;
+font-weight:800;
+letter-spacing:1.5px;
+color:#c18b9d;
+padding:15px 12px 9px
 }
 
-.stat-card {
-    background: linear-gradient(135deg, #ffffff, #fff1f2);
-    padding: 25px;
-    border-radius: 15px;
-    border-left: 5px solid #dc2626;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
-    transition: 0.3s ease;
+.nav{display:grid;gap:6px}
+
+.nav button{
+border:0;
+background:transparent;
+color:#f4dce3;
+text-align:left;
+padding:12px 13px;
+border-radius:10px;
+display:flex;
+gap:13px;
+align-items:center;
+font-size:13px;
+font-weight:600
 }
 
-.stat-card:hover {
-    transform: translateY(-5px);
+.nav button:hover{background:#ffffff12}
+
+.nav button.active{
+background:linear-gradient(100deg,#df214d,#a90f39);
+color:white;
+box-shadow:0 8px 18px #21000d55
 }
 
-.stat-card h3 {
-    color: #555;
-    font-size: 15px;
+.nav .ico{
+width:20px;
+text-align:center;
+font-size:17px
 }
 
-.stat-card h2 {
-    color: #dc2626;
-    font-size: 32px;
-    margin-top: 10px;
+.side-bottom{
+margin-top:auto;
+border-top:1px solid #ffffff24;
+padding:18px 8px 0
 }
 
-@media (max-width: 700px) {
-    .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-/* Approve Button */
-.card form[action*="/admin/approve"] button {
-    background: linear-gradient(135deg, #22c55e, #15803d);
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
+.profile-mini{
+display:flex;
+gap:10px;
+align-items:center;
+margin-bottom:14px
 }
 
-.card form[action*="/admin/approve"] button:hover {
-    background: #15803d;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px #22c55e55;
+.avatar{
+width:36px;
+height:36px;
+border-radius:50%;
+background:#f8d9e1;
+color:#851332;
+display:grid;
+place-items:center;
+font-weight:800
 }
 
-/* Reject Button */
-.card form[action*="/admin/reject"] button {
-    background: linear-gradient(135deg, #ef4444, #991b1b);
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
+.profile-mini b{
+display:block;
+font-size:12px
 }
 
-.card form[action*="/admin/reject"] button:hover {
-    background: #991b1b;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px #ef444455;
+.profile-mini small{
+color:#d3a9b7;
+font-size:10px
 }
-    </style>
+
+.logout{
+display:block;
+text-align:center;
+text-decoration:none;
+color:#fff;
+border:1px solid #ffffff35;
+border-radius:9px;
+padding:10px;
+font-size:12px;
+font-weight:700
+}
+
+main{min-width:0}
+
+.topbar{
+height:86px;
+background:#fff;
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 32px;
+gap:20px
+}
+
+.welcome h1{
+font:800 21px Manrope;
+margin:0 0 4px
+}
+
+.welcome p{
+margin:0;
+color:var(--muted);
+font-size:12px
+}
+
+.top-right{
+display:flex;
+align-items:center;
+gap:12px
+}
+
+.search{
+width:min(290px,30vw);
+border:1px solid #e1e5ee;
+border-radius:12px;
+padding:12px 14px;
+background:#fafbfe;
+color:#59677c
+}
+
+.bell,.user-chip{
+border:1px solid var(--line);
+background:#fff;
+border-radius:12px;
+padding:10px 13px;
+color:#39465a
+}
+
+.user-chip{
+display:flex;
+align-items:center;
+gap:9px;
+font-weight:700;
+font-size:12px
+}
+
+.content{
+padding:25px 28px 45px;
+max-width:1700px;
+margin:auto
+}
+
+.hero{
+min-height:174px;
+border-radius:19px;
+padding:28px 34px;
+background:linear-gradient(105deg,#ffe4eb 0%,#fff1f4 48%,#fbd5df 100%);
+display:flex;
+align-items:center;
+justify-content:space-between;
+overflow:hidden;
+position:relative;
+margin-bottom:22px
+}
+
+.hero:after{
+content:"";
+position:absolute;
+width:260px;
+height:260px;
+border-radius:50%;
+right:95px;
+top:-135px;
+background:#ef8ba433;
+box-shadow:0 0 0 35px #ef8ba41a,0 0 0 75px #ef8ba411
+}
+
+.hero-copy{position:relative;z-index:1}
+
+.hero h2{
+font:800 clamp(25px,3vw,36px) Manrope;
+margin:0 0 9px;
+letter-spacing:-1px;
+color:#161d31
+}
+
+.hero h2 span{color:var(--red)}
+
+.hero p{
+font-size:15px;
+color:#58647b;
+max-width:540px;
+line-height:1.5;
+margin:0
+}
+
+.hero-art{
+font-size:76px;
+position:relative;
+z-index:1;
+margin-right:6%;
+filter:drop-shadow(0 12px 12px #b7194440)
+}
+
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:end;
+margin:25px 2px 13px
+}
+
+.section-title h3{
+font:800 15px Manrope;
+margin:0
+}
+
+.section-title p{
+font-size:11px;
+color:var(--muted);
+margin:4px 0 0
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(6,minmax(0,1fr));
+gap:13px;
+margin-bottom:22px
+}
+
+.stat{
+background:#fff;
+border:1px solid var(--line);
+border-radius:15px;
+padding:16px;
+box-shadow:0 5px 18px #1a29400a;
+min-width:0
+}
+
+.stat-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:5px
+}
+
+.stat-label{
+font-size:11px;
+font-weight:700;
+color:#5f6b80
+}
+
+.stat-icon{
+width:34px;
+height:34px;
+border-radius:11px;
+background:#fff0f3;
+color:var(--red);
+display:grid;
+place-items:center;
+font-size:17px
+}
+
+.stat:nth-child(2) .stat-icon{background:#e2f7ed;color:var(--green)}
+.stat:nth-child(3) .stat-icon{background:#fff3df;color:var(--amber)}
+.stat:nth-child(4) .stat-icon{background:#ffe9ee}
+.stat:nth-child(5) .stat-icon{background:#eaf2ff;color:var(--blue)}
+.stat:nth-child(6) .stat-icon{background:#f0eaff;color:#7146c8}
+
+.stat strong{
+display:block;
+font:800 29px Manrope;
+margin-top:11px;
+letter-spacing:-1px
+}
+
+.stat small{font-size:10px;color:#8b96a7}
+.columns{
+display:grid;
+grid-template-columns:minmax(0,1.45fr) minmax(310px,1fr);
+gap:17px
+}
+
+.panel{
+background:#fff;
+border:1px solid var(--line);
+border-radius:16px;
+box-shadow:0 5px 18px #1a29400a;
+overflow:hidden;
+min-width:0
+}
+
+.panel-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:17px 19px;
+border-bottom:1px solid var(--line);
+gap:10px
+}
+
+.panel-head h3{
+font:800 15px Manrope;
+margin:0
+}
+
+.panel-head a,.text-button{
+color:var(--red);
+font-size:12px;
+font-weight:800;
+text-decoration:none;
+border:0;
+background:none
+}
+
+.table-wrap{
+overflow-x:auto;
+padding:0 14px 12px
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:560px;
+font-size:11px
+}
+
+th{
+text-align:left;
+text-transform:uppercase;
+letter-spacing:.5px;
+color:#778297;
+font-size:9px;
+background:#f8f9fc;
+padding:12px 10px;
+white-space:nowrap
+}
+
+td{
+padding:12px 10px;
+border-bottom:1px solid #eef0f5;
+color:#3c485b
+}
+
+tbody tr:last-child td{border-bottom:0}
+
+.blood{
+display:inline-block;
+background:#ffe8ed;
+color:#c51b43;
+padding:4px 7px;
+border-radius:7px;
+font-weight:800
+}
+
+.badge{
+display:inline-block;
+border-radius:20px;
+padding:5px 8px;
+font-size:9px;
+font-weight:800;
+background:#eef1f5;
+color:#67758b;
+white-space:nowrap
+}
+
+.green{background:#e5f7ee;color:#12804e}
+.amber{background:#fff3dc;color:#a66308}
+.blue{background:#e9f1ff;color:#285dbb}
+.red{background:#ffebef;color:#c51b43}
+
+.quick-grid{
+padding:14px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:11px
+}
+
+.quick{
+min-height:112px;
+border:0;
+border-radius:13px;
+padding:14px;
+text-align:left;
+background:#fff0f3;
+color:#b91e43;
+display:flex;
+flex-direction:column;
+justify-content:space-between
+}
+
+.quick:nth-child(2){background:#edf4ff;color:#285dbb}
+.quick:nth-child(3){background:#f3edff;color:#7146c8}
+.quick:nth-child(4){background:#e8f8f1;color:#12804e}
+.quick .qico{font-size:23px}
+.quick b{font-size:13px;color:#202b40}
+.quick small{font-size:10px;color:#66748a;margin-top:3px}
+.quick:hover{filter:brightness(.98);transform:translateY(-2px)}
+
+.detail{
+display:none;
+margin-top:20px;
+scroll-margin-top:18px
+}
+
+.detail .panel-head{padding:17px 19px}
+
+.detail-content{
+padding:16px;
+overflow-x:auto;
+width:100%;
+}
+
+.detail-content table{
+width:100%;
+min-width:1100px;
+border-collapse:collapse;
+}
+
+.detail-content th,
+.detail-content td{
+padding:14px 12px;
+white-space:normal;
+}
+
+.detail-content table{min-width:760px}
+
+.close{
+border:1px solid var(--line);
+background:white;
+border-radius:8px;
+padding:7px 10px;
+color:#6d788b;
+font-size:11px
+}
+
+.action-form{
+display:flex;
+gap:6px;
+align-items:center;
+flex-wrap:wrap
+}
+
+.action-form select{
+border:1px solid #dfe4ec;
+border-radius:7px;
+padding:7px;
+font-size:10px;
+max-width:125px
+}
+
+.btn{
+border:0;
+border-radius:7px;
+padding:7px 10px;
+background:#17243a;
+color:white;
+font-size:10px;
+font-weight:800
+}
+
+.approve{background:#138653}
+.reject{background:#ffedf0;color:#c51b43}
+.empty{text-align:center;padding:25px;color:#8390a3}
+
+@media(max-width:1250px){
+.stats{grid-template-columns:repeat(3,1fr)}
+.columns{grid-template-columns:1fr}
+.hero-art{margin-right:4%}
+}
+
+@media(max-width:760px){
+.layout{display:block}
+.sidebar{
+position:relative;
+height:auto;
+min-height:0;
+padding:14px
+}
+.brand{padding:0 6px 12px}
+.nav-caption,.side-bottom{display:none}
+.nav{
+display:flex;
+overflow-x:auto;
+padding:8px 0 0
+}
+.nav button{
+white-space:nowrap;
+padding:10px
+}
+.topbar{
+height:auto;
+padding:15px;
+align-items:flex-start
+}
+.welcome h1{font-size:17px}
+.welcome p{font-size:10px}
+.search{display:none}
+.content{padding:16px 12px}
+.hero{padding:22px;min-height:145px}
+.hero-art{font-size:48px;margin:0}
+.hero p{font-size:12px}
+.stats{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:9px
+}
+.stat{padding:13px}
+.stat strong{font-size:25px}
+.columns{grid-template-columns:1fr}
+.quick-grid{gap:8px}
+.quick{min-height:100px;padding:11px}
+}
+</style>
 </head>
-
 <body>
-    <a href="{{ url_for('admin_logout') }}" class="logout-btn">
-    Logout
-</a>
+<div class="layout">
 
-    <h1>🩸 BloodPixel Admin Dashboard</h1>
-    <div class="stats-container">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-drop">+</div>
+            <div>
+                <div class="brand-title">BloodPixel</div>
+                <div class="brand-sub">ADMINISTRATION</div>
+            </div>
+        </div>
 
-    <div class="stat-card" onclick="showDetails('all')">
-        <h3>Total Donors</h3>
-        <h2>{{ total_donors }}</h2>
-    </div>
+        <div class="nav-caption">MAIN MENU</div>
 
-    <div class="stat-card" onclick="showDetails('verified')">
-        <h3>Verified Donors</h3>
-        <h2>{{ verified_donors }}</h2>
-    </div>
+        <nav class="nav">
+            <button class="active" onclick="showDetails('overview')">
+                <span class="ico">▦</span> Dashboard
+            </button>
+            <button onclick="showDetails('donors')">
+                <span class="ico">♥</span> All Donors
+            </button>
+            <button onclick="showDetails('pending')">
+                <span class="ico">◷</span> Pending Donors
+            </button>
+            <button onclick="showDetails('requests')">
+                <span class="ico">🩸</span> Blood Requests
+            </button>
+            <button onclick="showDetails('contacts')">
+                <span class="ico">✉</span> Contact Requests
+            </button>
+        </nav>
 
-    <div class="stat-card" onclick="showDetails('pending')">
-        <h3>Pending Donors</h3>
-        <h2>{{ pending_donors }}</h2>
-    </div>
+        <div class="side-bottom">
+            <div class="profile-mini">
+                <div class="avatar">A</div>
+                <div>
+                    <b>Administrator</b>
+                    <small>BloodPixel Admin</small>
+                </div>
+            </div>
+                        <a class="logout" href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+    </aside>
 
-    <div class="stat-card" onclick="showDetails('requests')">
-        <h3>Emergency Requests</h3>
-        <h2>{{ total_requests }}</h2>
-    </div>
+    <main>
+        <header class="topbar">
+            <div class="welcome">
+                <h1>Admin Dashboard</h1>
+                <p>Manage your blood donation network.</p>
+            </div>
+            <div class="top-right">
+                <input class="search" id="tableSearch"
+                       placeholder="Search records..."
+                       oninput="filterTable()">
+                <div class="user-chip">👤 Administrator</div>
+            </div>
+        </header>
 
-    <div class="stat-card" onclick="showContactRequests()">
-    <h3>Total Contact Requests</h3>
-    <h2>{{ total_contact_requests }}</h2>
+        <section class="content">
+
+            <div class="hero">
+                <div class="hero-copy">
+                    <h2>Welcome to <span>BloodPixel</span></h2>
+                    <p>Every donor counts. Manage donors, monitor requests and help save lives.</p>
+                </div>
+                <div class="hero-art">🩸</div>
+            </div>
+
+            <div class="section-title">
+                <div>
+                    <h3>Platform Overview</h3>
+                    <p>Live statistics from your database</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-label">Total Donors</div>
+                    <strong>{{ total_donors }}</strong>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Verified Donors</div>
+                    <strong>{{ verified_donors }}</strong>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Pending Donors</div>
+                    <strong>{{ pending_donors }}</strong>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Blood Requests</div>
+                    <strong>{{ total_requests }}</strong>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Contact Requests</div>
+                    <strong>{{ total_contact_requests }}</strong>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Completed Contacts</div>
+                    <strong>{{ completed_contact_requests }}</strong>
+                </div>
+            </div>
+
+            <div class="columns">
+                <section class="panel">
+                    <div class="panel-head">
+                        <h3>Recent Blood Requests</h3>
+                        <button class="text-button"
+                                onclick="showDetails('requests')">View All →</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Blood Group</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for r in requests_list[:5] %}
+                                <tr>
+                                    <td>{{ r.get('patient_name','') }}</td>
+                                    <td><span class="blood">{{ r.get('blood_group','') }}</span></td>
+                                    <td>{{ r.get('city','') }}</td>
+                                    <td>{{ r.get('status','Pending') }}</td>
+                                </tr>
+                            {% else %}
+                                <tr><td colspan="4" class="empty">No blood requests found.</td></tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="quick-grid">
+                        <button class="quick" onclick="showDetails('pending')">
+                            <span class="qico">👥</span>
+                            <b>Approve Donors</b>
+                            <small>Review registrations</small>
+                        </button>
+                        <button class="quick" onclick="showDetails('requests')">
+                            <span class="qico">🩸</span>
+                            <b>Manage Requests</b>
+                            <small>Update request status</small>
+                        </button>
+                        <button class="quick" onclick="showDetails('contacts')">
+                            <span class="qico">✉</span>
+                            <b>Contact Requests</b>
+                            <small>Manage connections</small>
+                        </button>
+                        <button class="quick" onclick="showDetails('donors')">
+                            <span class="qico">♥</span>
+                            <b>Manage Donors</b>
+                            <small>Update availability</small>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <section class="detail panel" id="detailPanel">
+                <div class="panel-head">
+                    <h3 id="detailTitle">Records</h3>
+                    <button class="close" onclick="closeDetails()">Close</button>
+                </div>
+                <div class="detail-content" id="detailContent"></div>
+            </section>
+
+        </section>
+    </main>
 </div>
-
-<div class="stat-card" onclick="showFilteredContactRequests('Pending')" style="cursor:pointer;">
-    <h3>Pending Contact Requests</h3>
-    <h2>{{ pending_contact_requests }}</h2>
-</div>
-
-<div class="stat-card" onclick="showFilteredContactRequests('Completed')" style="cursor:pointer;">
-    <h3>Completed Contact Requests</h3>
-    <h2>{{ completed_contact_requests }}</h2>
-</div>
-
-</div>
-<div class="card" id="details-section" style="display:none;">
-    <h2 id="details-title">Details</h2>
-    <div id="details-content"></div>
-</div>
-    <p>Manage donor registrations</p>
-
-    <div class="card">
-        <h2>Pending Donor Registrations</h2>
-
-        <table>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Blood Group</th>
-                <th>City</th>
-                <th>AVAILABILITY</th>
-                <th>Area</th>
-                <th>Action</th>
-            </tr>
-
-            {% for donor in donors %}
-            <tr>
-                <td>{{ donor.donor_id }}</td>
-                <td>{{ donor.full_name }}</td>
-                <td>{{ donor.blood_group }}</td>
-                <td>{{ donor.city }}</td>
-                <td>{{ donor.availability }}</td>
-                <td>{{ donor.area }}</td>
-                <td>
-    <form method="POST" action="/admin/approve/{{ donor.donor_id }}" style="display:inline;">
-        <button type="submit">✅ Approve</button>
-    </form>
-
-    <form method="POST" action="/admin/reject/{{ donor.donor_id }}" style="display:inline;"
-          onsubmit="return confirm('Are you sure you want to reject this donor?');">
-        <button type="submit">❌ Reject</button>
-    </form>
-</td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="6">No pending donors found.</td>
-            </tr>
-            {% endfor %}
-        </table>
-    </div>
 <script>
-const allDonors = {{ all_donors | tojson }};
-const verifiedDonors = {{ verified_list | tojson }};
-const pendingDonors = {{ donors | tojson }};
+const donors = {{ all_donors|tojson }};
+const pendingDonors = {{ donors|tojson }};
+const requests = {{ requests_list|tojson }};
+
+function donorLocation(d) {
+    return [d.area, d.city].filter(Boolean).join(', ') || '-';
+}
 
 function showDetails(type) {
-    const section = document.getElementById("details-section");
-    const title = document.getElementById("details-title");
-    const content = document.getElementById("details-content");
+    const panel = document.getElementById('detailPanel');
+    const title = document.getElementById('detailTitle');
+    const content = document.getElementById('detailContent');
+    if (!panel || !title || !content) return;
 
-    section.style.display = "block";
-
-    let records = [];
-    let heading = "";
-
-    if (type === "all") {
-        records = allDonors;
-        heading = "All Donors";
-    } else if (type === "verified") {
-        records = verifiedDonors;
-        heading = "Verified Donors";
-    } else if (type === "pending") {
-        records = pendingDonors;
-        heading = "Pending Donors";
-    }
-    else if (type === "requests") {
-    records = {{ requests_list | tojson }};
-    heading = "Emergency Blood Requests";
-}
-
-    title.textContent = heading;
-
-    if (records.length === 0) {
-        content.textContent = "No records found.";
-        section.scrollIntoView({behavior: "smooth"});
+    if (type === 'overview') {
+        panel.style.display = 'none';
         return;
     }
 
-    const table = document.createElement("table");
+    panel.style.display = 'block';
 
-let headers = type === "requests"
-    ? ["ID", "Patient", "Blood Group", "Hospital", "City", "Units", "Urgency", "Status"]
-    : ["ID", "Name", "Blood Group", "City", "Area", "Phone", "Status", "Availability", "Action"];
-const headerRow = table.insertRow();
+    if (type === 'donors' || type === 'pending') {
+        title.textContent = type === 'pending' ? 'Pending Donors' : 'All Donors';
+        const rows = type === 'pending' ? pendingDonors : donors;
 
-headers.forEach(header => {
-    const th = document.createElement("th");
-    th.textContent = header;
-    headerRow.appendChild(th);
-});
-
-records.forEach(record => {
-    const row = table.insertRow();
-
-    const values = type === "requests"
-        ? [
-            record.request_id,
-            record.patient_name,
-            record.blood_group,
-            record.hospital_name,
-            record.city,
-            record.units,
-            record.urgency,
-            record.status
-        ]
-        : [
-    record.donor_id,
-    record.full_name,
-    record.blood_group,
-    record.city,
-    record.area,
-    record.phone,
-    record.is_verified === 1 ? "Verified" : "Pending",
-    record.availability
-];
-
-    values.forEach(value => {
-    const cell = row.insertCell();
-        cell.textContent = value ?? "-";
-    });
-
-    if (type === "requests") {
-    const actionCell = row.insertCell();
-
-    const form = document.createElement("form");
-    form.method = "POST";
-    form.action = `/admin/update-request/${record.request_id}`;
-
-    const select = document.createElement("select");
-
-    ["Pending", "In Progress", "Fulfilled"].forEach(status => {
-        const option = document.createElement("option");
-        option.value = status;
-        option.textContent = status;
-
-        if (record.status === status) {
-            option.selected = true;
+        if (!rows.length) {
+            content.innerHTML = '<p class="empty">No donors found.</p>';
+        } else {
+            content.innerHTML = `
+            <table>
+              <thead><tr>
+                <th>Name</th><th>Blood Group</th><th>Location</th><th>Phone</th>
+                <th>Verification</th><th>Availability</th><th>Actions</th>
+              </tr></thead>
+              <tbody>
+                ${rows.map(d => `
+                  <tr>
+                    <td>${d.full_name || '-'}</td>
+                    <td><span class="blood">${d.blood_group || '-'}</span></td>
+                    <td>${donorLocation(d)}</td>
+                    <td>${d.phone || '-'}</td>
+                    <td><span class="badge ${Number(d.is_verified) === 1 ? 'green' : 'amber'}">${Number(d.is_verified) === 1 ? 'Verified' : 'Pending'}</span></td>
+                    <td>${d.availability || 'Available'}</td>
+                    <td>
+                      <div class="action-form">
+                        <form method="POST" action="/admin/update-availability/${d.donor_id}">
+                          <select name="availability">
+                            <option value="Available" ${d.availability === 'Available' ? 'selected' : ''}>Available</option>
+                            <option value="Unavailable" ${d.availability === 'Unavailable' ? 'selected' : ''}>Unavailable</option>
+                          </select>
+                          <button type="submit" class="btn">Save</button>
+                        </form>
+                        ${Number(d.is_verified) !== 1 ? `
+                          <form method="POST" action="/admin/approve/${d.donor_id}">
+                            <button type="submit" class="btn approve">Approve</button>
+                          </form>
+                          <form method="POST" action="/admin/reject/${d.donor_id}">
+                            <button type="submit" class="btn reject">Reject</button>
+                          </form>
+                        ` : ''}
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>`;
         }
-
-        select.appendChild(option);
-    });
-
-    select.name = "status";
-
-    const button = document.createElement("button");
-    button.type = "submit";
-    button.textContent = "Update";
-
-    form.appendChild(select);
-    form.appendChild(button);
-    actionCell.appendChild(form);
-
-} else {
-
-    const actionCell = row.insertCell();
-
-    const form = document.createElement("form");
-    form.method = "POST";
-    form.action = `/admin/update-availability/${record.donor_id}`;
-
-    const select = document.createElement("select");
-
-    ["Available", "Unavailable"].forEach(status => {
-
-        const option = document.createElement("option");
-        option.value = status;
-        option.textContent = status;
-
-        if (record.availability === status) {
-            option.selected = true;
-        }
-
-        select.appendChild(option);
-    });
-
-    select.name = "availability";
-
-    const button = document.createElement("button");
-    button.type = "submit";
-    button.textContent = "Update";
-
-    form.appendChild(select);
-    form.appendChild(button);
-
-    actionCell.appendChild(form);
-}
-});
-
-content.replaceChildren(table);
-    section.scrollIntoView({behavior: "smooth"});
-}
-function showFilteredContactRequests(status) {
-    showContactRequests(status);
-}
-async function showContactRequests(statusFilter = null) {
-
-    const section = document.getElementById("details-section");
-    const title = document.getElementById("details-title");
-    const content = document.getElementById("details-content");
-
-    section.style.display = "block";
-    title.textContent = "Donor Contact Requests";
-    content.textContent = "Loading...";
-
-    section.scrollIntoView({ behavior: "smooth" });
-
-    try {
-        const response = await fetch("/admin/contact-requests");
-        const data = await response.json();
-        if (statusFilter) {
-    data.requests = data.requests.filter(
-        record => record.status === statusFilter
-    );
-}
-
-        if (!response.ok) {
-            throw new Error(data.error || "Failed to load requests");
-        }
-
-        if (data.requests.length === 0) {
-            content.textContent = "No contact requests found.";
-            return;
-        }
-
-        const table = document.createElement("table");
-
-        const headers = [
-    "ID", "Requester", "Phone",
-    "Donor", "Blood Group", "Message", "Status", "Action"
-];
-
-        const headerRow = table.insertRow();
-
-        headers.forEach(header => {
-            const th = document.createElement("th");
-            th.textContent = header;
-            headerRow.appendChild(th);
-        });
-
-        data.requests.forEach(record => {
-            const row = table.insertRow();
-
-            [
-                record.request_id,
-                record.requester_name,
-                record.requester_phone,
-                record.donor_name,
-                record.blood_group,
-                record.message,
-                record.status
-            ].forEach(value => {
-                const cell = row.insertCell();
-                cell.textContent = value || "-";
-            });
-                        const actionCell = row.insertCell();
-
-            const form = document.createElement("form");
-            form.method = "POST";
-            form.action = `/admin/update-contact-request/${record.request_id}`;
-
-            const select = document.createElement("select");
-
-            ["Pending", "Contacted", "Completed"].forEach(status => {
-                const option = document.createElement("option");
-                option.value = status;
-                option.textContent = status;
-
-                if (record.status === status) {
-                    option.selected = true;
-                }
-
-                select.appendChild(option);
-            });
-
-            select.name = "status";
-
-            const button = document.createElement("button");
-            button.type = "submit";
-            button.textContent = "Update";
-
-            form.appendChild(select);
-            form.appendChild(button);
-            actionCell.appendChild(form);
-        });
-
-        content.replaceChildren(table);
-
-    } catch (error) {
-        content.textContent = error.message;
     }
+
+    if (type === 'requests') {
+        title.textContent = 'Blood Requests';
+
+        if (!requests.length) {
+            content.innerHTML = '<p class="empty">No blood requests found.</p>';
+        } else {
+            content.innerHTML = `
+            <table>
+              <thead><tr>
+                <th>Patient Name</th><th>Blood Group</th><th>Location</th>
+                <th>Hospital</th><th>Units</th><th>Urgency</th><th>Status</th><th>Update</th>
+              </tr></thead>
+              <tbody>
+                ${requests.map(r => `
+                  <tr>
+                    <td>${r.patient_name || '-'}</td>
+                    <td><span class="blood">${r.blood_group || '-'}</span></td>
+                    <td>${r.city || '-'}</td>
+                    <td>${r.hospital_name || '-'}</td>
+                    <td>${r.units ?? '-'}</td>
+                    <td>${r.urgency || '-'}</td>
+                    <td><span class="badge">${r.status || 'Pending'}</span></td>
+                    <td>
+                      <form class="action-form" method="POST" action="/admin/update-request/${r.request_id}">
+                        <select name="status">
+                          <option value="Pending" ${r.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                          <option value="In Progress" ${r.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                          <option value="Fulfilled" ${r.status === 'Fulfilled' ? 'selected' : ''}>Fulfilled</option>
+                        </select>
+                        <button type="submit" class="btn">Save</button>
+                      </form>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>`;
+        }
+    }
+
+    if (type === 'contacts') {
+        title.textContent = 'Contact Requests';
+        content.innerHTML = '<p class="empty">Loading contact requests...</p>';
+
+        fetch('/admin/contact-requests')
+          .then(response => {
+              if (!response.ok) throw new Error('Could not load contact requests');
+              return response.json();
+          })
+          .then(data => {
+              const rows = data.requests || [];
+
+              if (!rows.length) {
+                  content.innerHTML = '<p class="empty">No contact requests found.</p>';
+                  return;
+              }
+
+              content.innerHTML = `
+              <table>
+                <thead><tr>
+                  <th>Requester</th><th>Phone</th><th>Donor</th><th>Blood Group</th>
+                  <th>Message</th><th>Status</th><th>Update</th>
+                </tr></thead>
+                <tbody>
+                  ${rows.map(r => `
+                    <tr>
+                      <td>${r.requester_name || '-'}</td>
+                      <td>${r.requester_phone || '-'}</td>
+                      <td>${r.donor_name || '-'}</td>
+                      <td><span class="blood">${r.blood_group || '-'}</span></td>
+                      <td>${r.message || '-'}</td>
+                      <td><span class="badge ${r.status === 'Completed' ? 'green' : r.status === 'Contacted' ? 'blue' : 'amber'}">${r.status || 'Pending'}</span></td>
+                      <td>
+                        <form class="action-form" method="POST" action="/admin/update-contact-request/${r.request_id}">
+                          <select name="status">
+                            <option value="Pending" ${r.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                            <option value="Contacted" ${r.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                            <option value="Completed" ${r.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                          </select>
+                          <button type="submit" class="btn">Save</button>
+                        </form>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>`;
+          })
+          .catch(error => {
+              content.innerHTML = '<p class="empty">Unable to load contact requests. Check the browser console.</p>';
+              console.error(error);
+          });
+    }
+
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function closeDetails() {
+    const panel = document.getElementById('detailPanel');
+    if (panel) panel.style.display = 'none';
+}
+
+function filterTable() {
+    const search = document.getElementById('tableSearch');
+    if (!search) return;
+
+    const term = search.value.toLowerCase();
+
+    document.querySelectorAll('#detailContent tbody tr').forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none';
+    });
+}
 </script>
+
 </body>
 </html>
