@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -208,40 +207,54 @@
             <h3>Available connections</h3>
             <span id="resultCount">Search to view results</span>
         </div>
+
         <div id="contactFormContainer" style="display:none;" class="form-card">
 
-    <h3>Contact Donor</h3>
+            <h3>Contact Donor</h3>
 
-    <p id="selectedDonorName"></p>
+            <p id="selectedDonorName"></p>
 
-    <form id="contactRequestForm">
+            <form id="contactRequestForm">
 
-        <input type="hidden" id="contactDonorId">
+                <input type="hidden" id="contactDonorId">
 
-        <div class="field">
-            <label>Your Name</label>
-            <input type="text" id="requesterName" required>
+                <div class="field">
+                    <label for="requesterName">YOUR NAME</label>
+                    <input type="text" id="requesterName"
+                           required maxlength="100"
+                           placeholder="Enter your name">
+                </div>
+
+                <div class="field">
+                    <label for="requesterEmail">YOUR EMAIL ADDRESS</label>
+                    <input type="email" id="requesterEmail"
+                           required maxlength="255"
+                           placeholder="Enter your email">
+                </div>
+
+                <div class="field">
+                    <label for="requesterPhone">YOUR PHONE NUMBER (OPTIONAL)</label>
+                    <input type="tel" id="requesterPhone"
+                           maxlength="20"
+                           inputmode="tel"
+                           placeholder="Contact number">
+                </div>
+
+                <div class="field">
+                    <label for="contactMessage">MESSAGE</label>
+                    <textarea id="contactMessage"
+                              placeholder="Explain your blood requirement"></textarea>
+                </div>
+
+                <button type="submit" class="button">
+                    Send Contact Request ↗
+                </button>
+
+                <p id="contactMessageStatus" role="status"></p>
+
+            </form>
         </div>
 
-        <div class="field">
-            <label>Your Phone Number</label>
-            <input type="tel" id="requesterPhone" required>
-        </div>
-
-        <div class="field">
-            <label>Message</label>
-            <textarea id="contactMessage"
-                      placeholder="Explain your blood requirement"></textarea>
-        </div>
-
-        <button type="submit" class="button">
-            Send Contact Request ↗
-        </button>
-
-        <p id="contactMessageStatus" role="status"></p>
-
-    </form>
-</div>
         <div id="donorResults" class="donor-grid">
 
             <div class="empty-state">
@@ -354,6 +367,21 @@
 
             </div>
 
+            <div class="field">
+                <label for="emergencyEmail">YOUR EMAIL ADDRESS</label>
+                <input type="email" id="emergencyEmail"
+                       required maxlength="255"
+                       placeholder="Enter your email">
+            </div>
+
+            <div class="field">
+                <label for="emergencyPhone">PHONE NUMBER (OPTIONAL)</label>
+                <input type="tel" id="emergencyPhone"
+                       maxlength="20"
+                       inputmode="tel"
+                       placeholder="Contact number">
+            </div>
+
             <button class="button full-button" type="submit">
                 Submit emergency request ↗
             </button>
@@ -443,10 +471,32 @@
             </div>
 
             <div class="field">
-                <label for="donorPhone">PHONE NUMBER</label>
-                <input id="donorPhone" required maxlength="20"
-                       inputmode="tel" placeholder="Contact number">
+                <label for="donorEmail">EMAIL ADDRESS</label>
+                <input type="email" id="donorEmail"
+                       required maxlength="255"
+                       placeholder="Enter your email">
             </div>
+
+            <div class="field">
+                <label for="donorPhone">PHONE NUMBER (OPTIONAL)</label>
+                <input id="donorPhone"
+                       type="tel"
+                       maxlength="20"
+                       inputmode="tel"
+                       placeholder="Contact number">
+            </div>
+
+            <div class="field">
+    <label for="donorReport">BLOOD GROUP REPORT (PDF) *</label>
+    <input
+        id="donorReport"
+        type="file"
+        accept=".pdf,application/pdf"
+        required
+    >
+    <small>Upload your blood group test report. PDF only, maximum 5 MB.</small>
+</div>
+
 
             <label class="consent">
                 <input id="donorConsent" type="checkbox" required>
@@ -558,4 +608,3 @@
 
 </body>
 </html>
-```

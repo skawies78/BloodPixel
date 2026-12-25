@@ -617,6 +617,9 @@ gap:9px
             <button onclick="showDetails('contacts')">
                 <span class="ico">✉</span> Contact Requests
             </button>
+            <button onclick="showDetails('reports')">
+    <span class="ico">📄</span> Blood Records
+</button>
         </nav>
 
         <div class="side-bottom">
@@ -766,6 +769,16 @@ gap:9px
 const donors = {{ all_donors|tojson }};
 const pendingDonors = {{ donors|tojson }};
 const requests = {{ requests_list|tojson }};
+const bloodRecords = {{ blood_records|tojson }};
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[char]));
+}
 
 function donorLocation(d) {
     return [d.area, d.city].filter(Boolean).join(', ') || '-';
@@ -923,6 +936,60 @@ function showDetails(type) {
               console.error(error);
           });
     }
+    if (type === 'reports') {
+    title.textContent = 'Blood Records';
+
+    if (!bloodRecords.length) {
+        content.innerHTML = '<p class="empty">No blood reports uploaded yet.</p>';
+    } else {
+        content.innerHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Donor Name</th>
+                        <th>Blood Group</th>
+                        <th>Location</th>
+                        <th>Report</th>
+                        <th>Verification</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${bloodRecords.map(r => `
+                        <tr>
+                            <td>${escapeHTML(r.full_name)}</td>
+                            <td><span class="blood">${escapeHTML(r.blood_group)}</span></td>
+                            <td>${escapeHTML([r.area, r.city].filter(Boolean).join(', ') || '-')}</td>
+                            <td>📄 ${escapeHTML(r.blood_report_name || 'blood_report.pdf')}</td>
+                            <td>
+                                <span class="badge amber">
+                                    ${escapeHTML(r.verification_status || 'Pending')}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-form">
+                                    <a class="btn"
+                                       href="/admin/donor-report/${Number(r.donor_id)}"
+                                       target="_blank"
+                                       rel="noopener"
+                                       style="text-decoration:none;">
+                                        View
+                                    </a>
+
+                                    <a class="btn approve"
+                                       href="/admin/donor-report/${Number(r.donor_id)}?download=1"
+                                       style="text-decoration:none;">
+                                        Download
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        `;
+    }
+}
 
     panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
